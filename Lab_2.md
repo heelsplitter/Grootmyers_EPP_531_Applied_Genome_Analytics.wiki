@@ -63,7 +63,7 @@ blastp -query ../Commandline_Lab/Data/mgProteome.fasta -db zebrafish.1.protein.f
 
 9. Discuss the results.
 
-...
+Some proteins were good BLAST hits for subject proteins (>40%) but mostly with relatively high e values.
 
 10. Run the same commands using program "Diamond"
 
