@@ -41,18 +41,24 @@ Download the Zebrafish protein sequences.
 
 ---
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
+gunzip zebrafish.1.protein.faa.gz
 ---
 
 7. Make database for blast.
 
 ---
-
+export SPACK_ROOT=/pickett_shared/spack
+PATH=$PATH:$HOME/bin:$SPACK_ROOT/bin
+. $SPACK_ROOT/share/spack/setup-env.sh
+spack list blast
+spack load blast-plus
+makeblastdb -in zebrafish.1.protein.faa -dbtype prot
 ---
 
 8. Run blast to compare "mgProteome.fasta" peptide sequence to Zebrafish database.
 
 ---
-
+blastp -query ../Commandline_Lab/Data/mgProteome.fasta -db zebrafish.1.protein.faa -out zebravsMG.txt
 ---
 
 9. Discuss the results.
