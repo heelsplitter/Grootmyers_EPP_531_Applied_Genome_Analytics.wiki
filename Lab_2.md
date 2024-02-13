@@ -68,5 +68,7 @@ Some proteins were good BLAST hits for subject proteins (>40%) but mostly with r
 10. Run the same commands using program "Diamond"
 
 ---
-
+spack load diamond@2.0.4%gcc@8.4.1
+diamond makedb --in zebrafish.1.protein.faa -d diamonddb
+diamond blastp -d diamonddb -q ../Commandline_Lab/Data/mgProteome.fasta -o matches.tsv
 ---
