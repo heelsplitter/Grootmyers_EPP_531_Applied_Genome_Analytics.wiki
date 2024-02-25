@@ -48,18 +48,19 @@ Test Longqc
 apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py --version
 ---
 
-Run LongQC - RUN AFTER CLASS!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Run LongQC
 
 ---
 screen -S LongQc
--screen -r LongQc
+screen -r LongQc
 cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy/01_data
 source ~/.bashrc
+spack load apptainer
 
-###BETTER?
+###RUN
+
 apptainer exec -B $PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/" /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
 
-apptainer exec -B $PWD /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ---
 
 [LongQc Result](https://drive.google.com/file/d/1GUfLJkI5nLSvJ004sMWIky8SmBroGcx3/view?usp=sharing)
@@ -120,16 +121,26 @@ sassafras_samtools_HiFI_reads.fq
 Install Conda
 First, go to this [page](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) and download the Miniconda bash script in your home directory -
 
+---
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
 wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
+---
+
 NOTE - Please double check that you have the latest link available.
 
 Then, run the script -
 
+---
 bash Miniconda3-py39_4.12.0-Linux-x86_64.sh
+---
+
 Conda will be installed. You will have to log out and then log back in. Then, in order to correctly use Bioconda, run these commands (you have to run these just once) -
 
+---
 conda config --add channels defaults
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
+---
+
 You are all set.
