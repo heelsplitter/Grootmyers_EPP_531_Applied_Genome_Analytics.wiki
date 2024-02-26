@@ -60,7 +60,7 @@ spack load squashfuse
 apptainer exec -B "$PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi" /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ```
 
-[LongQc Result](https://drive.google.com/file/d/1GUfLJkI5nLSvJ004sMWIky8SmBroGcx3/view?usp=sharing)
+[LongQC result](https://drive.google.com/file/d/1IA_N2yj-Rd4qjTvdujqVqbiMUo-TYOgA/view?usp=sharing) 
 
 Step 2: Convert BAM to Fastq
 
@@ -94,8 +94,8 @@ mkdir Hi-C_fastqc
 fastqc *fastq.gz -o Hi-C_fastqc
 ```
 
-[FastQC R1 Result](https://drive.google.com/file/d/1iFZfAbw-lL48PO4ybKM3WpSzZvDGo380/view?usp=sharing)
-[FastQC R2 Result](https://drive.google.com/file/d/14lz7mx5I_cdIxI9FZw1BmsPOKhP0_6vV/view?usp=sharing)
+[FastQC R1 Result](https://drive.google.com/file/d/10Amedy3jhcdnCl6g6aVBaaOlZdUmGD9c/view?usp=sharing)
+[FastQC R2 Result](https://drive.google.com/file/d/1EYyJEHXLSWSN8PTlGxmh-xYsAhwFDcfd/view?usp=sharing)
 
 Step 4: Genome Assembly with Hifi Data (No Hi-C)
 
