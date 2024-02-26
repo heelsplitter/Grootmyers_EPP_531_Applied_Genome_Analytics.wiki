@@ -123,28 +123,29 @@ Step 5: Genome Assembly with Hifi + Hi-C Data
 sassafras_samtools_HiFI_reads.fq
 
 Install Conda
+
 First, go to this [page](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) and download the Miniconda bash script in your home directory -
 
----
+```
 cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
 wget https://repo.anaconda.com/miniconda/Miniconda3-py39_4.12.0-Linux-x86_64.sh
----
+```
 
 NOTE - Please double check that you have the latest link available.
 
 Then, run the script -
 
----
+```
 bash Miniconda3-py39_4.12.0-Linux-x86_64.sh
----
+```
 
 Conda will be installed. You will have to log out and then log back in. Then, in order to correctly use Bioconda, run these commands (you have to run these just once) -
 
----
+```
 conda config --add channels defaults
 conda config --add channels bioconda
 conda config --add channels conda-forge
 conda config --set channel_priority strict
----
+```
 
 You are all set.
