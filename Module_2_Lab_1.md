@@ -25,7 +25,7 @@ md5sum m84109_240206_204137_s2.hifi_reads.bc2017.bam.pbi
 cat gbru.m84109_240206_204137_s2.hifi_reads.bc2017.bam.md5
 ```
 
-Sassafras Genome Assembly Pipeline
+**Sassafras Genome Assembly Pipeline**
 
 Step 1: QC of Hifi Data
 
@@ -122,7 +122,7 @@ Step 5: Genome Assembly with Hifi + Hi-C Data
 --h2 salbidum01_1334141_S3HiC_R2.fastq.gz \
 sassafras_samtools_HiFI_reads.fq
 
-Install Conda
+**Install Conda**
 
 First, go to this [page](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) and download the Miniconda bash script in your home directory -
 
