@@ -56,11 +56,8 @@ screen -r LongQc
 cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy/01_data
 source ~/.bashrc
 spack load apptainer
-
-###RUN
-
-apptainer exec -B $PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/" /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
-
+spack load squashfuse
+apptainer exec -B "$PWD,/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi" /sphinx_local/images/longqc_latest.sif* longQC.py sampleqc -x pb-hifi -p 4 -o longqc_out/ m84109_240206_204137_s2.hifi_reads.bc2017.bam
 ---
 
 [LongQc Result](https://drive.google.com/file/d/1GUfLJkI5nLSvJ004sMWIky8SmBroGcx3/view?usp=sharing)
@@ -102,6 +99,11 @@ fastqc *fastq.gz -o Hi-C_fastqc
 Step 4: Genome Assembly with Hifi Data (No Hi-C)
 
 ---
+screen -S NoHiC
+screen -r NoHiC
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy/01_data
+source ~/.bashrc
+
 /sphinx_local/software/hifiasm/hifiasm \
 -o Sassafras_V1.0_no_Hi-C \
 -t 3 \
@@ -110,6 +112,8 @@ sassafras_samtools_HiFI_reads.fq
 ---
 
 Step 5: Genome Assembly with Hifi + Hi-C Data
+
+
 /sphinx_local/software/hifiasm/hifiasm \
 -o Sassafras_V1.0_with_Hi-C \
 -t 3 \
