@@ -107,11 +107,11 @@ source ~/.bashrc
 spack load seqtk
 spack load /yfui77z
 seqtk sample -s100 sassafras_samtools_HiFI_reads.fq 1058313 > sassafras_samtools_HiFI_reads_20x.fq
-
+---
 
 Step 5: Genome Assembly with Hifi Data (No Hi-C)
 
-This run is not downsampled:
+This run was not downsampled and was killed before completion.
 
 ```
 screen -S NoHiC
@@ -127,7 +127,14 @@ sassafras_samtools_HiFI_reads.fq
 
 Downsampled to 20x:
 
-...
+```
+screen -S NoHiC_down
+/sphinx_local/software/hifiasm/hifiasm \
+-o Sassafras_V1.0_no_Hi-C \
+-t 4 \
+--hg-size 800m \
+sassafras_samtools_HiFI_reads_20x.fq
+```
 
 
 Step 6: Genome Assembly with Hifi + Hi-C Data
