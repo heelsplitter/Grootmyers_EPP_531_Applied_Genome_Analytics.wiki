@@ -97,8 +97,6 @@ fastqc *fastq.gz -o Hi-C_fastqc
 [FastQC R1 Result](https://drive.google.com/file/d/10Amedy3jhcdnCl6g6aVBaaOlZdUmGD9c/view?usp=sharing)
 [FastQC R2 Result](https://drive.google.com/file/d/1EYyJEHXLSWSN8PTlGxmh-xYsAhwFDcfd/view?usp=sharing)
 
-...
-
 Step 4: Downsample HiFi Reads
 
 ```
@@ -107,7 +105,7 @@ source ~/.bashrc
 spack load seqtk
 spack load /yfui77z
 seqtk sample -s100 sassafras_samtools_HiFI_reads.fq 1058313 > sassafras_samtools_HiFI_reads_20x.fq
----
+```
 
 Step 5: Genome Assembly with Hifi Data (No Hi-C)
 
