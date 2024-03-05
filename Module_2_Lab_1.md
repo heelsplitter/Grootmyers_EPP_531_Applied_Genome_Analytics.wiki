@@ -149,8 +149,6 @@ screen -S HiC_down
 sassafras_samtools_HiFI_reads_20x.fq
 ```
 
-...
-
 **Install Conda**
 
 First, go to this [page](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html) and download the Miniconda bash script in your home directory -
