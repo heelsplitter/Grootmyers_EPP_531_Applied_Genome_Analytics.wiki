@@ -59,17 +59,25 @@ ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/Hi-C/
 ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/sassafras/raw_data/PacBioHiFi/Sassafras_DS_90x.fastq .
 ```
 
-...
 4. Troubleshooting with (-s) and (--hg-size) [parameters](https://github.com/Lavadav/EPP531_AGA/wiki/Troubleshooting-Assignment)
+
+```
+screen -S troubleshooting
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
+mkdir troubleshooting
+cd troubleshooting
+source ~/.bashrc
+
 /sphinx_local/software/hifiasm/hifiasm \
--o Sassafras_V1.0_with_Hi-C \
--t 2 \
--s (0.40 - 0.55) \
---hg-size (1600 - 1700m) \
+-o Sassafras_V1.0_with_Hi-C_90x_045_1700m \
+-t 10 \
+-s 0.45 \
+--hg-size  1700m \
 --h1 salbidum01_1334141_S3HiC_R1.fastq.gz \
 --h2 salbidum01_1334141_S3HiC_R2.fastq.gz \
-sassafras_samtools_HiFI_reads.fq \
+Sassafras_DS_90x.fastq \
 >& hifiasm_output.txt
+```
 
 5. Assignment for next week
 
