@@ -49,8 +49,8 @@ spack load minimap2
 
 
 ```
-ln -s /pickett_sphinx/projects/EPP531_AGA/hkaur3/busco/Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta
-ln -s /pickett_sphinx/projects/EPP531_AGA/dgrootmy/Sassafras_albidum_chloroplast/Sassafras_albidum_chloroplast_complete_genome_GenBank_MW696799_1.fasta
+cp /pickett_sphinx/projects/EPP531_AGA/hkaur3/busco/Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta .
+cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/Sassafras_albidum_chloroplast/Sassafras_albidum_chloroplast_complete_genome_GenBank_MW696799_1.fasta .
 minimap2 -t 5 -x asm5 Sassafras_albidum_chloroplast_complete_genome_GenBank_MW696799_1.fasta Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta > Alignment.paf
 ```
 
@@ -76,11 +76,9 @@ python3 find_scaffolds_by_paf_coverage.py Alignment.paf > Alignment_list.txt
 ```
 spack load py-biopython
 spack load /2kcwn4f
-python remove_contigs_by_name.py Alignment_list.txt Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta
-
-mv Alignment_list.txt Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg-CP_filtered.fasta
-
-COPY ALIGNMENT FILES INTO MY DIRECTORY AND THEN RUN THESE STEPS AGAIN
+python remove_contigs_by_name.py Alignment_list.txt Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta mv Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.fasta Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg-CP_filtered.fasta
+chmod 777 Sassafras_V1.0_with_Hi-C_90x_1700_0.4_harleen.hic.hap1.p_ctg.filtered.fasta
+```
 
 **8. Now use the filtered fasta file to remove mitochondria sequence and rerun the BUSCO.**
 
