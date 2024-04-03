@@ -89,13 +89,11 @@ cd Syri
 Link the fasta files in the current directory
 
 ```
-ln -s /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/*.fa .
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/*.fa .
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Dogwood_hap1-vs-hap2_Chr9.bam .
 ```
 
-After aligning, delete files and then copy back in using the following code
-
-cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/*.fa .
-
+#Edited fasta headers to be "Hap1" and "Hap2" respectively
 
 Align the two fasta sequences
 
@@ -106,34 +104,81 @@ minimap2 -ax asm5 -t 5 hap1_subset_9.fa hap1_subset_9.fa > hap1-vs-hap2.sam
 
 convert SAM to BAM
 
-/pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Dogwood_hap1-vs-hap2_Chr9.bam
-
+```
 spack load /r67sol
 samtools view -b -@ 1 hap1-vs-hap2.sam > Dogwood_hap1-vs-hap2_Chr9.bam
+```
 
 ## Delete the SAM file to save space
 
+```
 rm hap1-vs-hap2.sam
+```
+
 Running SyRi on BAM file
 
-CAN'T USE SOFT LINK W/ SINGULARITY, NEED TO COPY THE 3 FILES TO CURRENT DIRECTORY
+```
+singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syri -c Dogwood_hap1-vs-hap2_Chr9.bam -q hap1_subset_9.fa -r hap2_subset_9.fa -F B --cigar --nc 3
+```
 
-singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syri -c Dogwood_hap1-vs-hap2_Chr9.bam -r hap1_subset_9.fa -q hap2_subset_9.fa -F B --cigar --nc 3
+#Hit the following errors:
+
+#Reading Coords - WARNING - Chromosomes IDs do not match.
+#Reading Coords - WARNING - Matching them automatically. For each reference genome, most similar query genome will be selected. Check mapids.txt for #mapping used.
+#Running SyRI - ERROR - Chromosome ID CherokeeBrave_3.0.0_Hap2_Chr09 is present in alignments but not in query genome fasta. Exiting.
+
+#Edited the fasta headers to simplify and received the following error:
+
+#Reading BAM/SAM file - ERROR - Incorrect CIGAR string found. CIGAR string can only have I/D/H/S/X/=. CIGAR STRING: 15480000M76821416S
+
+
 make a text file to name Fasta files
 
+```
 nano genomes.txt
+```
+
 "Genome.txt" file format
 
 hap1_subset_9.fa        Hap1_Chr09
 hap2_subset_9.fa        Hap2_Chr09
+
+#Make sure to replace spaces with tabs
+
 Plot Figure with plotsr
 
 #Install plotsr with conda
+
+```
+source ~/.bashrc
 conda create -n plotsr
 conda activate plotsr
 conda install bioconda::plotsr
+```
 
 #Run Plotsr
+
+```
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/syri.out .
 plotsr --sr syri.out --genomes genomes.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W 10 -d 300
+
+
+#Traceback (most recent call last):
+#  File "/home/dgrootmy/miniconda3/envs/plotsr/bin/plotsr", line 6, in <module>
+#    main(sys.argv[1:])
+#  File "/home/dgrootmy/miniconda3/envs/plotsr/lib/python3.12/site-packages/plotsr/scripts/plotsr.py", line 334, in main
+#    plotsr(args)
+#  File "/home/dgrootmy/miniconda3/envs/plotsr/lib/python3.12/site-packages/plotsr/scripts/plotsr.py", line 171, in plotsr
+#    chrlengths, genomes = validalign2fasta(alignments, args.genomes.name)
+#                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+#  File "/home/dgrootmy/miniconda3/envs/plotsr/lib/python3.12/site-packages/plotsr/scripts/func.py", line 1036, in validalign2fasta
+#    raise ImportError(errmess1.format(c, als[i-1][0], os.path.basename(line[1])))
+#ImportError: Chromosome ID: CherokeeBrave_3.0.0_Hap2_Chr09 in structural annotation file: syri.out not present in genome fasta: Hap2_Chr09. Exiting.
+
+Then after simplifying fasta headers to hap1 & hap2:
+
+#Reading BAM/SAM file - ERROR - Incorrect CIGAR string found. CIGAR string can only have I/D/H/S/X/=. CIGAR STRING: 15480000M76821416S
+
+Troubleshoot by using downloaded Arabidopsis data in pipeline!
 
 conda deactivate
