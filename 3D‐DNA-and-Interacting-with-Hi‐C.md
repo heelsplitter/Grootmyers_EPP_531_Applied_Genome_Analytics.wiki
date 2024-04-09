@@ -131,8 +131,26 @@ singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syr
 
 #Reading BAM/SAM file - ERROR - Incorrect CIGAR string found. CIGAR string can only have I/D/H/S/X/=. CIGAR STRING: 15480000M76821416S
 
+SyRi troubleshooting with Arabidopsis data:
 
-make a text file to name Fasta files
+```
+screen -S SyRi_Arabidopsis
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
+mkdir SyRi_Arabidopsis
+cd SyRi_Arabidopsis
+source ~/.bashrc
+cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/Lab_2/TAIR10_chr_all.fas .
+curl --cookie jgi_session=/api/sessions/8c83f65cc6732774fe59faf20d359467 --output download.20240408.215232.zip -d "{\"ids\":{\"Phytozome-384\":[\"585486967ded5e78cff8c52c\"]}}" -H "Content-Type: application/json" https://files-download.jgi.doe.gov/filedownload/
+#Downloaded Arabidopsis lyrata genome
+unzip download.20240408.215232.zip
+cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/SyRi_Arabidopsis/Phytozome/PhytozomeV12/Alyrata/assembly/Alyrata_384_v1.fa.gz .
+gunzip Alyrata_384_v1.fa.gz
+spack load minimap2
+minimap2 -ax asm5 -t 5 TAIR10_chr_all.fas Alyrata_384_v1.fa > Ar1-vs-Ar2.sam
+
+...
+
+Make a text file to name Fasta files
 
 ```
 nano genomes.txt
