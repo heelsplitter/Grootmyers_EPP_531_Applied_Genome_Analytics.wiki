@@ -147,7 +147,20 @@ cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/SyRi_Arabidopsis/Phytozome/Phyto
 gunzip Alyrata_384_v1.fa.gz
 spack load minimap2
 minimap2 -ax asm5 -t 5 TAIR10_chr_all.fas Alyrata_384_v1.fa > Ar1-vs-Ar2.sam
+spack load /r67sol
+samtools view -b -@ 1 Ar1-vs-Ar2.sam > Ar1-vs-Ar2.bam
+rm Ar1-vs-Ar2.sam
+rm  Download_740736_File_Manifest.csv
+rm download.20240408.215232.zip
+nano genomes.txt
+#Entered (tab separated):
+#TAIR10_chr_all.fas Alyrata_384_v1.fa        TAIR10
+#Alyrata_384_v1.fa       Alyrata
+conda activate plotsr
 
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/syri.out .
+
+plotsr --sr syri.out --genomes genomes.txt -o TAIR10-vs-Alyrata.png -H 8 -W 10 -d 300
 ...
 
 Make a text file to name Fasta files
@@ -180,6 +193,7 @@ conda install bioconda::plotsr
 cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/syri.out .
 plotsr --sr syri.out --genomes genomes.txt -o ChBrave_chr9-vs-K2_chr9.png -H 8 -W 10 -d 300
 
+```
 
 #Traceback (most recent call last):
 #  File "/home/dgrootmy/miniconda3/envs/plotsr/bin/plotsr", line 6, in <module>
