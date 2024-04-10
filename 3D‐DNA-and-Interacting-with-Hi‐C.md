@@ -145,13 +145,21 @@ curl --cookie jgi_session=/api/sessions/8c83f65cc6732774fe59faf20d359467 --outpu
 unzip download.20240408.215232.zip
 cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/SyRi_Arabidopsis/Phytozome/PhytozomeV12/Alyrata/assembly/Alyrata_384_v1.fa.gz .
 gunzip Alyrata_384_v1.fa.gz
-spack load minimap2
+
+
+
+#spack load minimap2
+conda install minimap2
+
 minimap2 -ax asm5 -t 5 TAIR10_chr_all.fas Alyrata_384_v1.fa > Ar1-vs-Ar2.sam
+
 spack load /r67sol
+#conda install instead?
+#conda install /r67sol
+#Did not work
+
 samtools view -b -@ 1 Ar1-vs-Ar2.sam > Ar1-vs-Ar2.bam
 rm Ar1-vs-Ar2.sam
-rm  Download_740736_File_Manifest.csv
-rm download.20240408.215232.zip
 singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syri -c Ar1-vs-Ar2.bam -r TAIR10_chr_all.fas -q Alyrata_384_v1.fa -F B --cigar --nc 3
 #Still getting Cigar String error. Need to set cigar option? If so what (I, D, H, S, X)?
 ```
