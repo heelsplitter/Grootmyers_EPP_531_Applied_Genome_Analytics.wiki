@@ -37,3 +37,26 @@ spack load /ajwoixl
 /pickett_shared/software/RepeatModeler-2.0.3/RepeatModeler -pa 3 -engine ncbi -database Redbud 2>&1 | tee 00_Redbud_re
 #Did not run this portion personally.
 ```
+```
+3. Merge All the repeat libraries
+
+```
+cat /pickett_shared/software/RepeatMasker/Libraries/eudicotyledons-rm.fa /pickett_shared/software/RepeatMasker/Libraries/RMRB.fasta Path_to/Redbud-families.fa > Redbud_totalRepeatLib.fa
+#Did not run this portion personally.
+```
+
+4. RepeatMasker
+#Mask our genome
+
+```
+/pickett_shared/software/RepeatMasker/RepeatMasker \
+-lib Redbud_totalRepeatLib.fa \
+-e rmblast \
+-pa 3 \
+-nolow \
+-xsmall \
+-gff \
+Redbud_chr_all.fasta \
+>& Redbud_1.0.0_RMasker.out
+#Did not run this portion personally.
+```
