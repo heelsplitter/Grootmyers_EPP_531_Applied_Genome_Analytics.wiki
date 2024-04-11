@@ -162,6 +162,7 @@ samtools view -b -@ 1 Ar1-vs-Ar2.sam > Ar1-vs-Ar2.bam
 rm Ar1-vs-Ar2.sam
 singularity exec -B $PWD /sphinx_local/images/syri_1.6.3--py38hdbdd923_2.sif syri -c Ar1-vs-Ar2.bam -r TAIR10_chr_all.fas -q Alyrata_384_v1.fa -F B --cigar --nc 3
 #Still getting Cigar String error. Need to set cigar option? If so what (I, D, H, S, X)?
+##Removing "--cigar" yielded the same error
 ```
 
 Make a text file to name Fasta files
