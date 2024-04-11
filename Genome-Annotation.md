@@ -41,14 +41,24 @@ spack load /ajwoixl
 3. Merge All the repeat libraries
 
 ```
+screen -S repeatmasker
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
+mkdir repeatmasker
+cd repeatmasker
+cp -r /pickett_sphinx/projects/EPP531_AGA/hkaur3/genome_annotation-redbud .
+cd genome_annotation-redbud
+
+nano Redbud_totalRepeatLib.fa
+
 cat /pickett_shared/software/RepeatMasker/Libraries/eudicotyledons-rm.fa /pickett_shared/software/RepeatMasker/Libraries/RMRB.fasta Path_to/Redbud-families.fa > Redbud_totalRepeatLib.fa
-#Did not run this portion personally.
+#I am running this portion personally.
 ```
 
 4. RepeatMasker
-#Mask our genome
 
 ```
+#Mask our genome
+
 /pickett_shared/software/RepeatMasker/RepeatMasker \
 -lib Redbud_totalRepeatLib.fa \
 -e rmblast \
@@ -56,7 +66,8 @@ cat /pickett_shared/software/RepeatMasker/Libraries/eudicotyledons-rm.fa /picket
 -nolow \
 -xsmall \
 -gff \
-Redbud_chr_all.fasta \
+Redbud_Genome_Hap2.fasta \
 >& Redbud_1.0.0_RMasker.out
+
 #Did not run this portion personally.
 ```
