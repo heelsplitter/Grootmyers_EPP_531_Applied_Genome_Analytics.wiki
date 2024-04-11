@@ -67,3 +67,5 @@ Redbud_Genome_Hap2.fasta \
 >& Redbud_1.0.0_RMasker.out
 #Ran this part personally
 ```
+
+#chmod 777 /pickett_sphinx/projects/EPP531_AGA/dgrootmy/repeatmasker/Repeatmasker_out
