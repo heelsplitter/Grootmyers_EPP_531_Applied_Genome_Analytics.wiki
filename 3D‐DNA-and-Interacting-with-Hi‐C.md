@@ -152,6 +152,8 @@ gunzip Alyrata_384_v1.fa.gz
 conda install minimap2
 
 minimap2 -ax asm5 -t 5 TAIR10_chr_all.fas Alyrata_384_v1.fa > Ar1-vs-Ar2.sam
+#You have to use the --eqx command in your minimap2 line to replace the M for X/= in your CIGAR string
+
 
 spack load /r67sol
 #conda install instead?
