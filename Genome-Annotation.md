@@ -101,7 +101,14 @@ done
 
 Merge all the fastq files in their respective pairs and compress them.
 
-...
+```
+#skip merging
+gzip ERR706845_1.fastq
+gzip ERR706845_2.fastq
+gzip SRR1909127*
+gzip SRR1909126*
+gzip SRR957672*
+```
 
 6. STAR index the masked genome
 
