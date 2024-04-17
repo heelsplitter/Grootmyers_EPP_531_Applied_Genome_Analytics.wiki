@@ -69,3 +69,62 @@ Redbud_Genome_Hap2.fasta \
 ```
 
 #chmod 777 /pickett_sphinx/projects/EPP531_AGA/dgrootmy/repeatmasker/Repeatmasker_out
+
+5. Download RNAseq Data from NCBI
+
+Make an SRR-accession list .txt file
+
+```
+screen -S mapping
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
+mkdir mapping
+cd mapping
+source ~/.bashrc
+nano SRA.txt
+#Entered the following without hashes:
+#ERR706845
+#SRR1909127
+#SRR1909126
+#SRR957672
+```
+
+Now lets download the data from NCBI
+
+```
+spack load sratoolkit
+vdb-config --interactive
+for i in $(cat SRA.txt);
+do
+    prefetch $i && fasterq-dump $i
+done
+```
+
+Merge all the fastq files in their respective pairs and compress them.
+
+6. STAR index the masked genome
+
+Copy/softlink your masked genome to current directory
+
+```
+cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/repeatmasker/Repeatmasker_out/Redbud_Genome_Hap2.fasta.masked .
+
+
+spack load star
+
+STAR \
+        --runMode genomeGenerate \
+        --genomeDir Hap1 \
+        --genomeSAindexNbases 13 \
+        --genomeFastaFiles Redbud_Ragtag_Salsa_Hap2.masked.fasta \
+        --runThreadN 3
+7. STAR Mapping RNAseq Data
+STAR \
+        --genomeDir Hap1 \
+        --readFilesIn Redbud_rnaseq_1.fastq.gz Redbud_rnaseq_2.fastq.gz \
+        --readFilesCommand zcat \
+        --outFileNamePrefix Redbud_Hap1-rna_ \
+        --outSAMtype BAM SortedByCoordinate \
+        --outSAMstrandField intronMotif \
+        --limitBAMsortRAM 107374182400 \
+        --runThreadN 10 \
+>& star_hap1.out
