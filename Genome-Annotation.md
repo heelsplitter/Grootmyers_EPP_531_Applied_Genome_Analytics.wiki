@@ -101,23 +101,29 @@ done
 
 Merge all the fastq files in their respective pairs and compress them.
 
+...
+
 6. STAR index the masked genome
 
 Copy/softlink your masked genome to current directory
 
 ```
+screen -S STAR
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy/mapping
+source ~/.bashrc
 cp /pickett_sphinx/projects/EPP531_AGA/dgrootmy/repeatmasker/Repeatmasker_out/Redbud_Genome_Hap2.fasta.masked .
-
-
 spack load star
 
 STAR \
         --runMode genomeGenerate \
         --genomeDir Hap1 \
         --genomeSAindexNbases 13 \
-        --genomeFastaFiles Redbud_Ragtag_Salsa_Hap2.masked.fasta \
+        --genomeFastaFiles Redbud_Genome_Hap2.fasta.masked \
         --runThreadN 3
+```
+
 7. STAR Mapping RNAseq Data
+
 STAR \
         --genomeDir Hap1 \
         --readFilesIn Redbud_rnaseq_1.fastq.gz Redbud_rnaseq_2.fastq.gz \
