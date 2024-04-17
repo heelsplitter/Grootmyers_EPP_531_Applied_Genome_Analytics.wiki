@@ -124,6 +124,8 @@ STAR \
 
 7. STAR Mapping RNAseq Data
 
+#AS GROUP
+
 STAR \
         --genomeDir Hap1 \
         --readFilesIn Redbud_rnaseq_1.fastq.gz Redbud_rnaseq_2.fastq.gz \
