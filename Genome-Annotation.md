@@ -133,6 +133,7 @@ STAR \
 
 #AS GROUP
 
+```
 STAR \
         --genomeDir Hap1 \
         --readFilesIn Redbud_rnaseq_1.fastq.gz Redbud_rnaseq_2.fastq.gz \
@@ -143,3 +144,101 @@ STAR \
         --limitBAMsortRAM 107374182400 \
         --runThreadN 10 \
 >& star_hap1.out
+```
+
+**8. BRAKER**
+
+Input files for BRAKER3
+
+```
+##/sphinx_local/images/braker3_latest.sif
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
+mkdir braker_04_22
+cd braker_04_22
+screen -S braker_04_22
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Ragtag_Salsa_Hap2.masked.fasta .
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam .
+cp /pickett_sphinx/projects/EPP531_AGA/lyadav_EPPAGA/Syri/Viridiplantae.fa .
+
+#export BRAKER_SIF=/sphinx_local/images/braker3_latest.sif
+#export AUGUSTUS_CONFIG_PATH=~/augustus_data
+#mkdir braker_hap1
+#cd braker_hap1
+```
+
+Download the [orthoDB](https://academic.oup.com/nar/article/51/D1/D445/6814468) protein database for plants.
+
+```
+screen -r -d braker_04_22
+wget https://bioinf.uni-greifswald.de/bioinf/partitioned_odb11/Viridiplantae.fa.gz
+
+#gunzip
+gunzip Viridiplantae.fa.gz
+```
+
+Set the path for BRAKER and AUGUSTUS config files
+
+```
+export BRAKER_SIF=/sphinx_local/images/braker3_latest.sif
+export AUGUSTUS_CONFIG_PATH=/home/dgrootmy/miniconda3/envs/busco/config
+echo $AUGUSTUS_CONFIG_PATH
+```
+
+Set path for AUGUSTUS config file in singularity interactive shell
+
+```
+singularity shell -B $PWD $BRAKER_SIF
+export AUGUSTUS_CONFIG_PATH=/home/dgrootmy/miniconda3/envs/busco/config
+echo $AUGUSTUS_CONFIG_PATH
+
+#Exit the interactive shell
+Ctrl + D
+```
+
+Make a new directory
+
+```
+cd braker_04_22/
+mkdir braker_hap1
+cd braker_hap1
+```
+
+Script for running BBRAKER
+
+I did not run this portion myself
+
+```
+singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --genome=Redbud_Ragtag_Salsa_Hap2.masked.fasta \
+--bam=Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam \
+--prot_seq=Viridiplantae.fa \
+--workingdir=braker_hap1 \
+--threads 5 \
+--useexisting \
+--gff3 \
+--AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
+--species=Ccanadensis
+```
+
+Check the stats on gff3 file
+
+cat braker.gff3 | awk '{a[$3]++}END{for(k in a){print k,a[k]}}'
+
+Homework
+
+Run BUSCO on the protein fasta file.
+
+...
+
+Earlier step that gave an error message
+
+```
+#singularity exec -B $PWD /sphinx_local/images/braker3_latest.sif braker.pl --genome=Redbud_Ragtag_Salsa_Hap2.masked.fasta \
+#--bam=Redbud_Hap1-rna_Aligned.sortedByCoord.out.bam \
+#--prot_seq=Viridiplantae.fa \
+#--workingdir=braker_hap1 \
+#--threads 5 \
+#--useexisting \
+#--gff3 \
+#--AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
+#--species=Ccanadensis
+```
