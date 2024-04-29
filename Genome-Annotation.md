@@ -242,3 +242,38 @@ Earlier step that gave an error message
 #--AUGUSTUS_CONFIG_PATH $AUGUSTUS_CONFIG_PATH \
 #--species=Ccanadensis
 ```
+
+**9. EnTAP**
+
+The Eukaryotic Non-Model Transcriptome Annotation Pipeline ([EnTAP](https://onlinelibrary.wiley.com/doi/full/10.1111/1755-0998.13106)) is designed to improve the accuracy, speed, and flexibility of functional gene annotation for de novo assembled transcriptomes in non-model eukaryotes. [EnTAP Documentation](https://entap.readthedocs.io/en/v0.8.1-beta/introduction.html)
+
+Rename the BRAKER protein file
+
+```
+screen -S entap
+cd /pickett_sphinx/projects/EPP531_AGA/dgrootmy
+mkdir entap
+cd entap
+source ~/.bashrc
+cp /pickett_sphinx/projects/EPP531_AGA/hkaur3/genome_annotation-redbud/braker/braker_hap1/braker.aa .
+mv braker.aa Ccanadensis_protein_hap1.fasta
+```
+
+```
+#spack load diamond
+spack load /ndn4ntw
+spack load rsem
+spack load interproscan
+spack load transdecoder
+```
+
+Run EnTAP
+
+```
+/sphinx_local/software/EnTAP-1.0.0/bin/EnTAP \
+--runP \
+-i Ccanadensis_protein_hap1.fasta \
+--ini /sphinx_local/software/EnTAP-1.0.0/entap_config_Oct2023.ini \
+-d /sphinx_local/software/EnTAP-1.0.0/bin/uniprot_sprot.dmnd \
+-t 5
+```
